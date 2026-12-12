@@ -48,12 +48,16 @@ import { saludV2, buscarV2, resolverV2, falloV2, fuentesV2 } from "@/lib/animax/
  * v2.2.3 · ENLACES DIRECTOS APP-FIRST: Render NO entra a las páginas del
  *          pliego — solo guarda/entrega enlaces; la app del celular los
  *          abre con SU IP. 1 URL por temporada → patrón {ep} para todos
- *          los capítulos; temporadas (ids distintos) agrupadas por anime. */
+ *          los capítulos; temporadas (ids distintos) agrupadas por anime.
+ * v2.2.4 · PÁGINA PRINCIPAL SIMPLE: la raíz "/" sirve publico/inicio.html —
+ *          pegar el enlace y Guardar, sin jerga técnica. El JSON técnico
+ *          de la raíz se muda a /info; la tabla detallada de enlaces vive
+ *          en /enlaces-avanzado. */
 import { buscarIndice, resolverTitulo, descubrirDuckDuckGo, estadisticasIndice, registrarManual, listarIndice, borrarIdPliego, restaurarSiVacio, parsearPliego, guardarIdPliego, type FilaIdPliego } from "@/lib/animax/ids/pliego8";
 import { idProveedorDeDominio } from "@/lib/animax/scrapers/plataforma-netpop";
 import { agregarEnlaces, listarAnimes, borrarEnlace, estadisticasEnlaces, restaurarSiVacio as restaurarEnlaces } from "@/lib/animax/enlaces";
 
-const VERSION = "2.2.3";
+const VERSION = "2.2.4";
 
 interface ServidoresCache {
   episodio: number;
@@ -99,6 +103,24 @@ function paginaIds(): Response | null {
 function paginaEnlaces(): Response | null {
   try {
     const ruta = path.join(process.cwd(), "publico", "enlaces.html");
+    if (!fs.existsSync(ruta) || !fs.statSync(ruta).isFile()) return null;
+    const cuerpo = fs.readFileSync(ruta);
+    return new Response(new Uint8Array(cuerpo), {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch { return null; }
+}
+
+/* ── v2.2.4 · PÁGINA PRINCIPAL SIMPLE "/" (publico/inicio.html) —
+   para personas que no quieren código: pega el enlace, botón Guardar,
+   lista amigable de lo guardado. Cero jerga técnica. */
+function paginaInicio(): Response | null {
+  try {
+    const ruta = path.join(process.cwd(), "publico", "inicio.html");
     if (!fs.existsSync(ruta) || !fs.statSync(ruta).isFile()) return null;
     const cuerpo = fs.readFileSync(ruta);
     return new Response(new Uint8Array(cuerpo), {
@@ -1311,11 +1333,18 @@ const servidor = Bun.serve({
         return mal("la página /ids no está disponible en este despliegue (falta publico/ids.html)", 404);
       }
 
-      // v2.2.3 · PÁGINA /enlaces (1 URL por temporada → patrón de capítulos)
-      if (req.method === "GET" && (camino === "/enlaces" || camino === "/enlaces.html" || camino === "/links")) {
+      // v2.2.3 · PÁGINA /enlaces-avanzado (tabla detallada: ids, patrones…)
+      if (req.method === "GET" && (camino === "/enlaces-avanzado" || camino === "/enlaces.html")) {
         const pag = paginaEnlaces();
         if (pag) return pag;
-        return mal("la página /enlaces no está disponible en este despliegue (falta publico/enlaces.html)", 404);
+        return mal("la página /enlaces-avanzado no está disponible en este despliegue (falta publico/enlaces.html)", 404);
+      }
+
+      // v2.2.4 · /enlaces sirve la página SIMPLE (inicio.html): pegar y guardar
+      if (req.method === "GET" && (camino === "/enlaces" || camino === "/links")) {
+        const pag = paginaInicio();
+        if (pag) return pag;
+        return mal("la página /enlaces no está disponible en este despliegue (falta publico/inicio.html)", 404);
       }
 
       // API
@@ -1325,25 +1354,34 @@ const servidor = Bun.serve({
         if (m) return await r.handler(ctx);
       }
 
-      // La raíz "/" responde información técnica del servicio (JSON).
-      // NUNCA la interfaz de ANIMAX: la interfaz vive en los assets
-      // locales de la app Android (WebViewAssetLoader).
+      // v2.2.4 · LA RAÍZ "/" ES AHORA LA PÁGINA SIMPLE: pegar el enlace y
+      // Guardar, sin jerga técnica. El JSON técnico de servicio se muda a /info.
       if (req.method === "GET" && (camino === "/" || camino === "")) {
+        const pag = paginaInicio();
+        if (pag) return pag;
+        return mal("la página principal no está disponible en este despliegue (falta publico/inicio.html)", 404);
+      }
+
+      // v2.2.4 · /info — el JSON técnico que antes vivía en la raíz.
+      if (req.method === "GET" && (camino === "/info" || camino === "/info.json")) {
         return json({
           servicio: "ANIMAX RENDER",
           version: VERSION,
-          arquitectura: "backend-exclusivo",
+          arquitectura: "backend-exclusivo + página simple de enlaces",
           estado: "activo",
-          descripcion: "Motor backend: búsqueda federada, indexadores modulares, resolución y verificación de fuentes multimedia. La interfaz y el reproductor viven en la app Android (assets locales).",
-          interfaz: "ninguna — la app Android carga sus assets locales",
+          descripcion: "Motor backend: búsqueda federada, indexadores modulares, resolución y verificación de fuentes multimedia. La interfaz y el reproductor viven en la app Android (assets locales); la raíz / sirve una página web simple para pegar enlaces.",
+          interfaz: "página simple en / (inicio.html) · avanzada en /enlaces-avanzado",
           pagina: {
+            inicio: "/", usoInicio: "página simple: pega el enlace de una temporada y Guardar",
             ids: "/ids", usoIds: "pegar URLs de fichas del pliego-8; los IDs persisten en el índice",
-            enlaces: "/enlaces", usoEnlaces: "1 URL por temporada → patrón de capítulos {ep}; la app abre cada enlace con la IP del celular (Render no visita las páginas)",
+            enlaces: "/enlaces", usoEnlaces: "alias de / — página simple",
+            enlacesAvanzado: "/enlaces-avanzado", usoAvanzado: "tabla con ids y patrones {ep} por temporada",
           },
           api: {
             manifiesto: "/api/v1/manifiesto",
             salud: "/api/v1/salud",
             buscar: "/api/v1/buscar?q=",
+            enlaces: { listar: "/api/v1/enlaces", alta: "POST /api/v1/enlaces", borrar: "DELETE /api/v1/enlaces/borrar" },
             ids: { listar: "/api/v1/ids/listar", manual: "POST /api/v1/ids/manual", borrar: "DELETE /api/v1/ids/borrar" },
             v2: { salud: "/api/v2/salud", buscar: "/api/v2/buscar?q=", resolver: "/api/v2/resolver?slug&ep&idioma", fallo: "POST /api/v2/fallo", fuentes: "/api/v2/fuentes?slug&ep" },
             documentacion: "API.md del repositorio",
@@ -1354,7 +1392,7 @@ const servidor = Bun.serve({
 
       // Cualquier otra ruta no-API → 404 JSON (aquí no hay frontend).
       if (req.method === "GET" && !camino.startsWith("/api/")) {
-        return mal("solo API — la interfaz vive en la app Android", 404);
+        return mal("ruta no encontrada — la página principal está en / y la API en /api/v1", 404);
       }
 
       return mal("ruta desconocida", 404);
@@ -1366,9 +1404,9 @@ const servidor = Bun.serve({
 });
 
 console.log(`[animax-servidor] v${VERSION} BACKEND EXCLUSIVO escuchando en :${servidor.port}`);
-console.log("[animax-servidor] API en /api/v1 + /api/v2 · raíz / = JSON técnico · interfaz: assets locales de Android");
+console.log("[animax-servidor] API en /api/v1 + /api/v2 · raíz / = PÁGINA SIMPLE (pegar enlaces) · JSON técnico en /info");
 console.log("[animax-servidor] página /ids: pegar URLs del pliego-8 → índice persistente");
-console.log("[animax-servidor] página /enlaces: 1 URL por temporada → patrón de capítulos para la app");
+console.log("[animax-servidor] página /enlaces-avanzado: tabla con ids y patrones por temporada");
 
 /* v2.2.2 · ANTI-REINICIO: si la tabla amaneció vacía (disco efímero
    reciclado) pero existe el espejo db/pliego8-respaldo.json, se re-siembra

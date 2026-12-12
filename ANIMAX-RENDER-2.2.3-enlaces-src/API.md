@@ -1,4 +1,4 @@
-# ANIMAX 2.2.3 · API del Servidor Indexador (Render) — ULTIMATE GLOBAL DISCOVERY & PLAYBACK RESOLUTION
+# ANIMAX 2.2.4 · API del Servidor Indexador (Render) — ULTIMATE GLOBAL DISCOVERY & PLAYBACK RESOLUTION
 
 ## ARQUITECTURA 2.0 — BACKEND EXCLUSIVO
 
@@ -8,6 +8,21 @@
 - **CORS**: todas las respuestas JSON llevan `Access-Control-Allow-Origin: *` (necesario para que la app local haga fetch a la API) y `OPTIONS` devuelve los métodos permitidos.
 - **Seguridad**: `X-Content-Type-Options: nosniff`; protección SSRF en `/api/v1/stream` y `/api/v1/navegar` (bloqueo de localhost y redes privadas); rate limiting en `/buscar` y `/carrera/resolver` (60 req/min por IP); endpoints `/tech/*` protegibles con `ANIMAX_TECH_TOKEN`.
 - **Limitación documentada**: la protección SSRF valida el hostname literal (IPs privadas y nombres obvios); no resuelve DNS para detectar rebinding (documentado como limitación conocida).
+
+## v2.2.4 · PÁGINA PRINCIPAL SIMPLE (la raíz `/` se abre directamente)
+
+- **`GET /`** sirve `publico/inicio.html`: una página **ultrasimple** para quien
+  no quiere tocar código — pega el enlace de la temporada en la caja, botón
+  **Guardar**, y una lista amigable («One Piece · 2 temporadas») con ✕ para
+  quitar la serie completa. Mensajes claros: «¡Listo, guardado!» / «ese enlace
+  ya lo tenías» / «ese enlace no es de una página compatible». Responsive y
+  autocontenida, sin build.
+- El JSON técnico que antes vivía en `/` **se mudó a `/info`**.
+- `GET /enlaces` es un alias de la página simple; la tabla detallada (ids,
+  patrones `{ep}`, exportar JSON) queda en **`/enlaces-avanzado`**.
+- El resto del flujo v2.2.3 no cambia: la app consume
+  `GET /api/v1/enlaces` con `patronEpisodio` y abre cada enlace con la
+  **IP del celular**.
 
 ## v2.2.3 · ENLACES DIRECTOS APP-FIRST (Render NO visita las páginas)
 
@@ -106,8 +121,11 @@ la página `/ids` para pegar URLs).
 | `GET /api/v1/plugins/megaplugin/icono` | — | PNG del sobre .zplug | 86400s |
 | `GET /api/v1/plugins/megaplugin/descargar` | — | sobre `megaplugin.zplug` (el oficial de ZUPER 1.1.1) | — |
 | `POST /api/v1/plugins/instalar-remoto` | `{repo:"usuario/repo"}` | descriptor del release GitHub con .zplug | — |
+| `GET /` | — | **página simple**: pegar el enlace de una temporada y Guardar (v2.2.4; el JSON técnico se mudó a `/info`) | no-store |
+| `GET /info` | — | JSON técnico del servicio (antes en `/`) | no-store |
 | `GET /ids` | — | **página web** para pegar URLs de fichas del pliego-8 (HTML autocontenido, responsive) | no-store |
-| `GET /enlaces` | — | **página web** 1 URL por temporada → patrón de capítulos para la app (autocontenida, responsive) | no-store |
+| `GET /enlaces` | — | alias de `/` — la **página simple** (pegar enlace y Guardar) | no-store |
+| `GET /enlaces-avanzado` | — | tabla detallada: ids, patrones `{ep}`, filtrar, exportar JSON (autocontenida, responsive) | no-store |
 | `GET /api/v1/enlaces[?q=]` | — | animes agrupados con `temporadas[]`, `enlace` directo y `patronEpisodio` con `{ep}` — **lo consume la app** | no-store |
 | `POST /api/v1/enlaces` | `{"urls":[…],"titulo"?}` o texto plano | lote (máx. 100): 1 URL por temporada → `{registradas, duplicadas, rechazadas[]}` | no-store |
 | `GET /api/v1/enlaces/estadisticas` | — | `{total, animes, porDominio, ultimos}` | no-store |

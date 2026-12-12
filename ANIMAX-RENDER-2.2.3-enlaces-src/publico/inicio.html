@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANIMAX · Mis enlaces</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --panel2: #0e1420;
+    --borde: #232c40; --texto: #e6ebf5; --suave: #9aa7c7;
+    --acento: #6ee7ff; --acento2: #a78bfa; --exito: #34d399;
+    --aviso: #fbbf24; --error: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; line-height: 1.5;
+  }
+  .caja { max-width: 720px; margin: 0 auto; padding: clamp(16px, 4vw, 32px) 16px; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 {
+    margin: 0; letter-spacing: 2px; font-size: clamp(1.9rem, 9vw, 3rem);
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { margin: 6px 0 0; color: var(--suave); font-size: clamp(0.9rem, 3.5vw, 1.05rem); }
+
+  .tarjeta {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 16px; padding: clamp(16px, 4vw, 26px); margin-bottom: 18px;
+  }
+  .tarjeta h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .tarjeta .nota { color: var(--suave); font-size: 0.88rem; margin: 0 0 14px; }
+
+  textarea {
+    width: 100%; min-height: 90px; resize: vertical;
+    background: var(--panel2); color: var(--texto);
+    border: 2px solid var(--borde); border-radius: 12px; padding: 14px;
+    font: 1rem/1.5 inherit;
+  }
+  textarea:focus { outline: none; border-color: var(--acento); }
+  textarea::placeholder { color: #5b6a8f; }
+
+  .btn {
+    display: block; width: 100%; margin-top: 14px; cursor: pointer;
+    border: 0; border-radius: 12px; padding: 15px 16px;
+    font-size: 1.1rem; font-weight: 700; color: #071018;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .mensaje { margin-top: 12px; font-size: 0.95rem; text-align: center; min-height: 1.4em; }
+  .mensaje.ok { color: var(--exito); }
+  .mensaje.aviso { color: var(--aviso); }
+  .mensaje.error { color: var(--error); }
+
+  h2.seccion { font-size: 1.05rem; color: var(--acento); margin: 26px 0 12px; }
+
+  .serie {
+    background: var(--panel2); border: 1px solid var(--borde);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .serie .info { flex: 1; min-width: 0; }
+  .serie .nombre { font-weight: 700; font-size: 1.02rem; overflow-wrap: break-word; }
+  .serie .detalle { color: var(--suave); font-size: 0.85rem; margin-top: 2px; }
+  .serie .temporadas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    background: rgba(110, 231, 255, 0.13); color: var(--acento);
+    border-radius: 999px; padding: 3px 12px; font-size: 0.8rem; font-weight: 600;
+  }
+  .serie .quitar {
+    background: transparent; border: 0; color: var(--error);
+    font-size: 1.25rem; cursor: pointer; padding: 6px 10px; border-radius: 8px;
+  }
+  .serie .quitar:hover { background: rgba(248, 113, 113, 0.12); }
+
+  .vacio { text-align: center; color: var(--suave); padding: 26px 10px; font-size: 0.95rem; }
+  .pie { text-align: center; color: var(--suave); font-size: 0.75rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="caja">
+
+  <header>
+    <h1>ANIMAX</h1>
+    <p>Pega el enlace de la serie o película y se guarda al instante.<br>Tu app lo verá automáticamente con los capítulos que faltan.</p>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Pega tu enlace aquí</h2>
+    <p class="nota">
+      Solo hace falta <b>un enlace por temporada</b> (el primero que quieras).
+      Si la serie tiene otra temporada, pega también su enlace — quedan juntas.
+    </p>
+    <textarea id="enlace" placeholder="https://latino.solo-latino.com/es/detail/drama/…-One-Piece/1"></textarea>
+    <button class="btn" id="guardar">Guardar</button>
+    <div class="mensaje" id="mensaje"></div>
+  </section>
+
+  <h2 class="seccion" id="titulo-lista" hidden>Lo que ya guardaste</h2>
+  <div id="lista"></div>
+  <div class="vacio" id="vacio">Todavía no has guardado nada. Pega tu primer enlace arriba 👆</div>
+
+  <p class="pie">Todo se reproduce desde tu celular · nada se pierde al reiniciar el servidor</p>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+function decir(texto, clase) {
+  const m = $("mensaje");
+  m.textContent = texto;
+  m.className = "mensaje " + clase;
+}
+
+async function api(ruta, opciones) {
+  const res = await fetch(ruta, opciones);
+  let cuerpo = {};
+  try { cuerpo = await res.json(); } catch { /* sin cuerpo */ }
+  if (!res.ok || cuerpo.ok === false) throw new Error(cuerpo.error || ("HTTP " + res.status));
+  return cuerpo.data;
+}
+
+/* ── Guardar el enlace pegado ─────────────────────────── */
+async function guardar() {
+  const urls = $("enlace").value.split(/\s+/).map((s) => s.trim()).filter(Boolean);
+  if (!urls.length) { decir("Pega primero el enlace de la temporada 😊", "aviso"); return; }
+  $("guardar").disabled = true;
+  decir("Guardando…", "");
+  try {
+    const data = await api("/api/v1/enlaces", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls }),
+    });
+    if (data.registradas > 0 && !data.rechazadas.length) {
+      decir("¡Listo, guardado! ✔ Ya lo ve tu app.", "ok");
+    } else if (!data.registradas && data.duplicadas && !data.rechazadas.length) {
+      decir("Ese enlace ya lo tenías guardado 🙂", "aviso");
+    } else if (data.rechazadas && data.rechazadas.length) {
+      decir("Ese enlace no es de una página compatible. Copia el enlace tal cual del navegador.", "error");
+    } else {
+      decidirGuardado(data);
+    }
+    $("enlace").value = "";
+    cargarLista();
+  } catch (e) {
+    decir("No se pudo guardar: " + e.message, "error");
+  } finally {
+    $("guardar").disabled = false;
+  }
+}
+
+function decidirGuardado(data) {
+  const partes = [];
+  if (data.registradas) partes.push(data.registradas + " guardadas");
+  if (data.duplicadas) partes.push(data.duplicadas + " repetidas");
+  if (data.rechazadas) partes.push(data.rechazadas + " inválidas");
+  decir(partes.join(" · "), "aviso");
+}
+
+/* ── Lista amigable: nombre + temporadas ─────────────── */
+let animes = [];
+async function cargarLista() {
+  try {
+    const data = await api("/api/v1/enlaces");
+    animes = data.animes || [];
+    pintar();
+  } catch { /* se queda la lista anterior */ }
+}
+
+function pintar() {
+  const cont = $("lista");
+  cont.innerHTML = "";
+  $("vacio").hidden = animes.length > 0;
+  $("titulo-lista").hidden = animes.length === 0;
+  for (const a of animes) {
+    const div = document.createElement("div");
+    div.className = "serie";
+    const ntemps = a.temporadas.length;
+    const caps = a.temporadas.map((t) => t.temporada);
+    const esPelicula = a.temporadas.length === 1 && a.temporadas[0].tipo === "movie";
+    div.innerHTML =
+      '<div class="info">' +
+        '<div class="nombre"></div>' +
+        '<div class="detalle">' + (esPelicula ? "Película" : ntemps + " temporada" + (ntemps > 1 ? "s" : "") + " · lista para ver en tu app") + "</div>" +
+        '<div class="temporadas">' + caps.map((t) => '<span class="chip">Temporada ' + t + "</span>").join("") + "</div>" +
+      "</div>" +
+      '<button class="quitar" title="Quitar">✕</button>';
+    div.querySelector(".nombre").textContent = a.anime;
+    const botón = div.querySelector(".quitar");
+    botón.addEventListener("click", async () => {
+      // quitar TODO el anime (todas sus temporadas juntas)
+      if (!confirm("¿Quitar «" + a.anime + "» completo?")) return;
+      try {
+        for (const t of a.temporadas) {
+          await api("/api/v1/enlaces/borrar?id=" + encodeURIComponent(t.id) + "&dominio=" + encodeURIComponent(t.dominio) + "&tipo=" + encodeURIComponent(t.tipo), { method: "DELETE" });
+        }
+        cargarLista();
+      } catch (e) { alert("No se pudo quitar: " + e.message); }
+    });
+    cont.appendChild(div);
+  }
+}
+
+$("guardar").addEventListener("click", guardar);
+$("enlace").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); guardar(); } });
+cargarLista();
+</script>
+</body>
+</html>
