@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+# ANIMAX 2.0 · SERVIDOR RENDER — BACKEND EXCLUSIVO
+#
+# ESTE servidor SOLO indexa, busca, resuelve y verifica fuentes
+# multimedia: entrega JSON, nunca la interfaz. La interfaz y el
+# reproductor viven en la app Android (assets locales) — el
+# Render de 0.1 CPU / 512 MB respira.
+#
+# CÓMO DESPLEGAR (5 minutos):
+#   1. Crea un repo en GitHub y sube el CONTENIDO de esta carpeta.
+#      (el motor lib/animax ya viene copiado por construir.sh)
+#   2. https://dashboard.render.com → New → Web Service → conecta el repo.
+#   3. Render lee este render.yaml automáticamente (o copia):
+#        Runtime: Node · Build:  bun install
+#        Start:  bun run index.ts
+#      (Bun ya viene preinstalado en el runtime Node de Render —
+#      no hace falta "npm install -g bun")
+#   4. Listo: https://animax-mega.onrender.com
+#      · La raíz / responde un JSON técnico (no hay interfaz web).
+#      · En Android con la APK: el App Link abre la app directo.
+#
+# NOTAS DEL PLAN FREE:
+#   · Se duerme a los 15 min sin tráfico → primer click ~30 s.
+#     SOLUCIÓN GRATIS: cron en https://cron-job.org apuntando a
+#     https://animax-mega.onrender.com/api/v1/keepalive cada 10 min.
+#   · Disco efímero: la SQLite (caché) se regenera sola.
+#   · ANDROID_SHA256: huella del certificado de la APK para que
+#     abrir la URL abra la app (App Links verificados).
+# ─────────────────────────────────────────────────────────────
+services:
+  - type: web
+    name: animax
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: bun install
+    startCommand: bun run index.ts
+    healthCheckPath: /api/v1/keepalive
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Huella SHA-256 del certificado de la APK (App Links).
+      # Se actualiza al firmar cada release de la app.
+      - key: ANDROID_SHA256
+        sync: false

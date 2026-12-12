@@ -1,0 +1,18 @@
+{
+  "name": "animax-servidor-render",
+  "version": "2.1.2",
+  "description": "ANIMAX 2.1.0 · Servidor de Descubrimiento Global — red de conectores reales (catálogos hispanos + APIs AniList/Kitsu + motores web con autodetección), búsqueda escalonada, identificación con typos/alias y resolución verificada. La interfaz vive en la app Android.",
+  "private": true,
+  "scripts": {
+    "start": "bun run index.ts",
+    "construir": "bash construir.sh",
+    "db:push": "echo 'la DB se crea sola al arrancar (SQLite nativo de Bun)'"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "undici": "7.30.5"
+  },
+  "devDependencies": {
+    "bun-types": "^1.4.5"
+  }
+}

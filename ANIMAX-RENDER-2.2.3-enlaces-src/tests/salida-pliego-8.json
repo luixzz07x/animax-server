@@ -1,0 +1,153 @@
+{
+  "inicio": "2026-12-06T09:47:49.684Z",
+  "dominios": [
+    {
+      "id": "sololatino",
+      "nombre": "SoloLatino (solo-latino.com)",
+      "home": {
+        "code": 403,
+        "size": 5663,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5663,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "playspelis",
+      "nombre": "PlaysPelis",
+      "home": {
+        "code": 403,
+        "size": 5663,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5663,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "flixlat",
+      "nombre": "FlixLat",
+      "home": {
+        "code": 403,
+        "size": 5659,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5659,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "flmsfree123",
+      "nombre": "123FlmsFree",
+      "home": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "peliculaplay",
+      "nombre": "PeliculaPlay",
+      "home": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "moviesfree321",
+      "nombre": "321MoviesFree",
+      "home": {
+        "code": 403,
+        "size": 5666,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5666,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "pelicula123",
+      "nombre": "123Pelicula",
+      "home": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5664,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    },
+    {
+      "id": "cuevana4br",
+      "nombre": "Cuevana4BR",
+      "home": {
+        "code": 403,
+        "size": 5662,
+        "cf": true
+      },
+      "ficha": {
+        "code": 403,
+        "size": 5662,
+        "cf": true
+      },
+      "estado": "bloqueado-por-Cloudflare (IP datacenter)"
+    }
+  ],
+  "hermanoLoklok": {
+    "home": {
+      "code": 200,
+      "size": 57703,
+      "cf": false
+    },
+    "ssrFicha": true
+  },
+  "motor": {
+    "activos": 13,
+    "loklokActivo": true
+  },
+  "compat": {
+    "/api/v1/salud": 200,
+    "/api/v1/manifiesto": 200,
+    "/api/v2/salud": 200
+  },
+  "protocolo": {
+    "getPlayInfo": 1,
+    "primerServidor": {
+      "tipo": "m3u8",
+      "url": "https://ali-cdn-preview-web.snssb.com/a2e453101afb71eebfb136a5e8aa0102/04456ec54ed24fe4906"
+    },
+    "stream": {
+      "status": 200,
+      "contentType": "application/vnd.apple.mpegurl"
+    }
+  }
+}

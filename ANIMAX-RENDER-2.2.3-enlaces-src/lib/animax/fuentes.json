@@ -1,0 +1,383 @@
+{
+  "$comentario": "Config central de fuentes. Cambia la URL base de cualquier fuente en segundos sin tocar código. idioma: 'latino' | 'sub' | 'dual'. activo: desactiva una fuente sin borrarla. reanimar: la fuente está en espera (su dominio bloquea IPs de datacenter) y el health-check la activa EN CALIENTE en cuanto responde — así funcionan las 4 fuentes de Seekee en cualquier despliegue con IP limpia.",
+  "fuentes": [
+    {
+      "id": "animeflv",
+      "nombre": "AnimeFLV",
+      "baseUrl": "https://animeflv.st",
+      "idioma": "sub",
+      "grupo": "dual",
+      "activo": true,
+      "verificado": true,
+      "firma": "animeflv"
+    },
+    {
+      "id": "tioanime",
+      "nombre": "TioAnime",
+      "baseUrl": "https://tioanime.com",
+      "idioma": "sub",
+      "grupo": "dual",
+      "activo": true,
+      "verificado": true,
+      "firma": "tioanime"
+    },
+    {
+      "id": "monoschinos",
+      "nombre": "MonosChinos",
+      "baseUrl": "https://monoschinos.st",
+      "idioma": "dual",
+      "grupo": "dual",
+      "activo": true,
+      "verificado": true,
+      "firma": "monoschinos"
+    },
+    {
+      "id": "jkanime",
+      "nombre": "JkAnime",
+      "baseUrl": "https://jkanime.net",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": false,
+      "firma": "jkanime",
+      "reanimar": true,
+      "verificado": true
+    },
+    {
+      "id": "shuu",
+      "nombre": "Shuu.tv",
+      "baseUrl": "https://shuu.tv",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": true,
+      "firma": "shuu"
+    },
+    {
+      "id": "animegratis",
+      "nombre": "AnimeGratis",
+      "baseUrl": "https://animegratis.net",
+      "idioma": "dual",
+      "grupo": "latino",
+      "activo": true,
+      "verificado": true,
+      "firma": "animegratis"
+    },
+    {
+      "id": "doramasflix",
+      "nombre": "Doramasflix",
+      "baseUrl": "https://doramasflix.co",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": true,
+      "verificado": true,
+      "firma": "doramas"
+    },
+    {
+      "id": "latanime",
+      "nombre": "LatAnime",
+      "baseUrl": "https://latanime.org",
+      "idioma": "latino",
+      "grupo": "latino",
+      "activo": true,
+      "verificado": true,
+      "firma": "latanime"
+    },
+    {
+      "id": "animefenix",
+      "nombre": "AnimeFenix",
+      "baseUrl": "https://animefenix.tv",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": false,
+      "verificado": true,
+      "firma": "animefenix",
+      "reanimar": true
+    },
+    {
+      "id": "animelatinohd",
+      "nombre": "AnimeLatinoHD",
+      "baseUrl": "https://animelatinohd.net",
+      "idioma": "latino",
+      "grupo": "latino",
+      "activo": false,
+      "verificado": true,
+      "firma": "animelatino",
+      "reanimar": true
+    },
+    {
+      "id": "pelisplushd",
+      "nombre": "PelisPlus",
+      "baseUrl": "https://pelisplushd.la",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": true,
+      "verificado": true,
+      "firma": "posters-link"
+    },
+    {
+      "id": "pelisflix",
+      "nombre": "PelisFlix",
+      "baseUrl": "https://pelisflix2.co",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": true,
+      "verificado": true,
+      "firma": "pelisflix"
+    },
+    {
+      "id": "cuevana3now",
+      "nombre": "Cuevana3",
+      "baseUrl": "https://www2.cuevana3.now",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": true,
+      "verificado": true,
+      "firma": "cuevana"
+    },
+    {
+      "id": "sololatino",
+      "nombre": "SoloLatino",
+      "baseUrl": "https://latino.solo-latino.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "verificado": true,
+      "reanimar": true,
+      "firma": "solo-latino"
+    },
+    {
+      "id": "cuevana4br",
+      "nombre": "Cuevana",
+      "baseUrl": "https://es.cuevana4br.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "verificado": true,
+      "reanimar": true,
+      "firma": "cuevana"
+    },
+    {
+      "id": "pelicula123",
+      "nombre": "123Película",
+      "baseUrl": "https://ver.123pelicula.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "verificado": true,
+      "reanimar": true,
+      "firma": "pelicula"
+    },
+    {
+      "id": "movies321",
+      "nombre": "321Movies",
+      "baseUrl": "https://ww20.321moviesfree.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "verificado": true,
+      "reanimar": true,
+      "firma": "movies"
+    },
+    {
+      "id": "cuevana3s",
+      "nombre": "Cuevana3s",
+      "baseUrl": "https://cuevana3s.art",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": true,
+      "verificado": true,
+      "firma": "peliscueva"
+    },
+    {
+      "id": "cuevanaa3",
+      "nombre": "CuevanaA3",
+      "baseUrl": "https://cuevanaa3.org",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": true,
+      "verificado": true,
+      "firma": "peliscueva"
+    },
+    {
+      "id": "pelisplay",
+      "nombre": "Pelisplay",
+      "baseUrl": "https://pelisplay.cfd",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "pelisplay"
+    },
+    {
+      "id": "sololatinonet",
+      "nombre": "SoloLatino.net",
+      "baseUrl": "https://sololatino.net",
+      "idioma": "latino",
+      "grupo": "latino",
+      "activo": false,
+      "reanimar": true,
+      "firma": "sololatino.net",
+      "verificado": true
+    },
+    {
+      "id": "cuevana3t",
+      "nombre": "Cuevana3T",
+      "baseUrl": "https://cuevana3t.pro",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "cuevana3t"
+    },
+    {
+      "id": "pelisplusis",
+      "nombre": "PelisPlus is",
+      "baseUrl": "https://pelisplus.is",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "Posters-link"
+    },
+    {
+      "id": "pelisfree",
+      "nombre": "PelisFree",
+      "baseUrl": "https://pelisfree.cc",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "Posters-link"
+    },
+    {
+      "id": "pelispop",
+      "nombre": "PelisPop",
+      "baseUrl": "https://pelispop.top",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "Posters-link"
+    },
+    {
+      "id": "pelis123gratis",
+      "nombre": "123PelisGratis",
+      "baseUrl": "https://123pelisgratis.com",
+      "idioma": "latino",
+      "grupo": "peliculas",
+      "activo": false,
+      "reanimar": true,
+      "firma": "Posters-link"
+    },
+    {
+      "id": "animeblix",
+      "nombre": "AnimeBlix",
+      "baseUrl": "https://animeblix.com",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": false,
+      "reanimar": true,
+      "firma": "animeblix"
+    },
+    {
+      "id": "animedlatino",
+      "nombre": "AnimeDLatino",
+      "baseUrl": "https://animedlatino.com",
+      "idioma": "latino",
+      "grupo": "latino",
+      "activo": false,
+      "reanimar": true,
+      "firma": "animedlatino"
+    },
+    {
+      "id": "animemovil",
+      "nombre": "AnimeMovil",
+      "baseUrl": "https://www.animemovil.com",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": false,
+      "reanimar": true,
+      "firma": "animemovil"
+    },
+    {
+      "id": "animeonline",
+      "nombre": "AnimeOnline",
+      "baseUrl": "https://animeonline.ninja",
+      "idioma": "sub",
+      "grupo": "sub",
+      "activo": false,
+      "reanimar": true,
+      "firma": "animeonline"
+    },
+    {
+      "id": "playspelis",
+      "nombre": "PlaysPelis",
+      "baseUrl": "https://video.playspelis.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "reanimar": true,
+      "firma": "playspelis"
+    },
+    {
+      "id": "flixlat",
+      "nombre": "FlixLat",
+      "baseUrl": "https://flixlat.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "reanimar": true,
+      "firma": "flixlat"
+    },
+    {
+      "id": "flmsfree123",
+      "nombre": "123FlmsFree",
+      "baseUrl": "https://ww1.123flmsfree.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "reanimar": true,
+      "firma": "123flmsfree"
+    },
+    {
+      "id": "peliculaplay",
+      "nombre": "PeliculaPlay",
+      "baseUrl": "https://peliculaplay.com",
+      "idioma": "latino",
+      "grupo": "plataforma-netpop",
+      "activo": false,
+      "reanimar": true,
+      "firma": "peliculaplay"
+    },
+    {
+      "id": "loklok",
+      "nombre": "Loklok",
+      "baseUrl": "https://test-pc.loklok.top",
+      "idioma": "sub",
+      "grupo": "plataforma-netpop",
+      "activo": true,
+      "verificado": true,
+      "firma": "loklok"
+    }
+  ],
+  "tuning": {
+    "timeoutFuenteMs": 5000,
+    "timeoutFuenteDetalleMs": 20000,
+    "timeoutExtractorMs": 6000,
+    "cacheBuscarTtlSeg": 3600,
+    "cacheUltimosTtlSeg": 600,
+    "cacheDetalleTtlSeg": 21600,
+    "cacheServidoresTtlSeg": 3600,
+    "cronUltimosSeg": 600,
+    "prioridadServidores": [
+      "mp4upload",
+      "yourupload",
+      "streamtape",
+      "doodstream",
+      "voe",
+      "okru",
+      "m3u8",
+      "mega"
+    ],
+    "reintentosHttp": 2
+  }
+}

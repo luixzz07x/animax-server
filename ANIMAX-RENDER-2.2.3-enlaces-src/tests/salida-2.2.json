@@ -1,0 +1,295 @@
+{
+  "inicio": "2026-12-06T06:51:21.806Z",
+  "base": "http://127.0.0.1:3067",
+  "casos": [
+    {
+      "prueba": "buscar One Piece",
+      "q": "one piece",
+      "status": 200,
+      "ms": 21,
+      "resultados": 40,
+      "etapas": [
+        {
+          "etapa": "A",
+          "n": 40,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "B",
+          "n": 40,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "C",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "D",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "E",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "F",
+          "n": 80,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "G",
+          "n": 40,
+          "exito": true,
+          "ms": 18
+        }
+      ],
+      "primeros": [
+        "One Piece",
+        "One Piece Film: Gold",
+        "One Piece Strong World",
+        "One Piece: Z",
+        "One Piece: Estampida"
+      ]
+    },
+    {
+      "prueba": "buscar Rent-a-Girlfriend",
+      "q": "rent a girlfriend",
+      "status": 200,
+      "ms": 10,
+      "resultados": 6,
+      "etapas": [
+        {
+          "etapa": "A",
+          "n": 6,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "B",
+          "n": 6,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "C",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "D",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "E",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "F",
+          "n": 12,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "G",
+          "n": 6,
+          "exito": true,
+          "ms": 6
+        }
+      ],
+      "primeros": [
+        "Rent-a-Girlfriend",
+        "Kanojo, Okarishimasu 3rd Season",
+        "Kanojo, Okarishimasu 2nd Season",
+        "Kanojo, Okarishimasu 4th Season",
+        "Kanojo, Okarishimasu 5th Season"
+      ]
+    },
+    {
+      "prueba": "buscar alias japonés",
+      "q": "kanojo okarishimasu",
+      "status": 200,
+      "ms": 5022,
+      "resultados": 6,
+      "etapas": [
+        {
+          "etapa": "A",
+          "n": 6,
+          "exito": true,
+          "ms": 5012
+        },
+        {
+          "etapa": "B",
+          "n": 6,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "C",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "D",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "E",
+          "n": 0,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "F",
+          "n": 12,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "G",
+          "n": 6,
+          "exito": true,
+          "ms": 7
+        }
+      ],
+      "primeros": [
+        "Kanojo, Okarishimasu 3rd Season",
+        "Kanojo, Okarishimasu 2nd Season",
+        "Kanojo, Okarishimasu 4th Season",
+        "Kanojo, Okarishimasu 5th Season",
+        "Ver Kanojo, Okarishimasu S1 y S2 Latino Online HD"
+      ]
+    },
+    {
+      "prueba": "buscar typo Rent-a-Girlfriend",
+      "q": "rent a girlfiend",
+      "status": 200,
+      "ms": 53488,
+      "resultados": 7,
+      "etapas": [
+        {
+          "etapa": "A",
+          "n": 6,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "B",
+          "n": 6,
+          "exito": true,
+          "ms": 1
+        },
+        {
+          "etapa": "C",
+          "n": 6,
+          "exito": true,
+          "ms": 11409
+        },
+        {
+          "etapa": "D",
+          "n": 3,
+          "exito": true,
+          "ms": 41815
+        },
+        {
+          "etapa": "E",
+          "n": 0,
+          "exito": true,
+          "ms": 251
+        },
+        {
+          "etapa": "F",
+          "n": 21,
+          "exito": true,
+          "ms": 0
+        },
+        {
+          "etapa": "G",
+          "n": 7,
+          "exito": true,
+          "ms": 10
+        }
+      ],
+      "primeros": [
+        "Kanojo, Okarishimasu",
+        "Kanojo, Okarishimasu 3rd Season",
+        "Kanojo, Okarishimasu 2nd Season",
+        "Kanojo, Okarishimasu 4th Season",
+        "Kanojo, Okarishimasu 5th Season"
+      ]
+    }
+  ],
+  "salud": {
+    "version": "2.2.0",
+    "proveedores": 17,
+    "porCapa": {
+      "catalogo": 12,
+      "api": 2,
+      "motor-web": 3
+    },
+    "uptimeS": 195
+  },
+  "temporadasDetectadas": [
+    "Rent-a-Girlfriend",
+    "Kanojo, Okarishimasu 3rd Season",
+    "Kanojo, Okarishimasu 2nd Season",
+    "Kanojo, Okarishimasu 4th Season",
+    "Kanojo, Okarishimasu 5th Season",
+    "Ver Kanojo, Okarishimasu S1 y S2 Latino Online HD"
+  ],
+  "resolucionOnePiece": {
+    "status": 200,
+    "ms": 1,
+    "ganador": {
+      "servidor": "StreamWish",
+      "tipo": "m3u8",
+      "verificado": true,
+      "idioma": "latino",
+      "proveedor": "pelisplushd"
+    },
+    "respaldos": 0,
+    "fuentesVerificadas": 1,
+    "fuentesTotales": 1,
+    "caliente": true,
+    "msGanador": 692,
+    "idiomas": {
+      "latino": 2,
+      "sub": 4
+    }
+  },
+  "reporteFallo": {
+    "status": 200,
+    "invalidada": true,
+    "estadoFuente": "descubierto"
+  },
+  "reResolucion": {
+    "ms": 14176,
+    "ganadorNuevo": "pelisplushd/StreamWish",
+    "ganoDistintaFuente": true
+  },
+  "compatV1": {
+    "buscarStatus": 200,
+    "buscarResultados": 40,
+    "carreraStatus": 200,
+    "carreraGanador": "StreamWish",
+    "carreraCaliente": true
+  },
+  "totalMs": 98552,
+  "fin": "2026-12-06T06:53:00.358Z"
+}

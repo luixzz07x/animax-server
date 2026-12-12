@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANIMAX · IDs del Pliego-8</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel2: #0e1420;
+    --borde: #232c40;
+    --texto: #e6ebf5;
+    --dowell: #9aa7c7;
+    --acento: #6ee7ff;
+    --acento2: #a78bfa;
+    --exito: #34d399;
+    --aviso: #fbbf24;
+    --error: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .contenedor { max-width: 980px; margin: 0 auto; padding: clamp(14px, 3vw, 28px); }
+
+  header { margin-bottom: 18px; }
+  .marca {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .marca h1 {
+    font-size: clamp(1.4rem, 5vw, 2.1rem);
+    margin: 0; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .marca .v { color: var(--dowell); font-size: 0.8rem; }
+  .desc { color: var(--dowell); font-size: 0.92rem; max-width: 60ch; }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 14px; padding: clamp(12px, 2.5vw, 20px);
+    margin-bottom: 16px;
+  }
+  .panel h2 {
+    margin: 0 0 10px; font-size: 1.05rem; color: var(--acento);
+    font-weight: 600;
+  }
+  .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+
+  textarea {
+    width: 100%; min-height: 130px; resize: vertical;
+    background: var(--panel2); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 10px;
+    padding: 12px; font: 0.9rem/1.45 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  textarea:focus { outline: 2px solid var(--acento); outline-offset: 0; }
+  .ayuda { color: var(--dowell); font-size: 0.8rem; margin: 8px 0 0; }
+  .ayuda code { color: var(--acento); word-break: break-all; }
+
+  .campo {
+    flex: 1 1 240px; display: flex; gap: 8px; align-items: center;
+  }
+  .campo label { font-size: 0.85rem; color: var(--dowell); white-space: nowrap; }
+  input[type="text"] {
+    flex: 1; background: var(--panel2); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 10px; padding: 9px 12px;
+    font-size: 0.95rem; min-width: 0;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--acento2); }
+
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  button {
+    cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px;
+    font-size: 0.95rem; font-weight: 600; color: #071018;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+  button:hover { filter: brightness(1.12); }
+  button:active { transform: translateY(1px); }
+  button.sec {
+    background: var(--panel2); color: var(--dowell);
+    border: 1px solid var(--borde); font-weight: 500;
+  }
+  button:disabled { opacity: 0.55; cursor: wait; }
+
+  .resultado { margin-top: 12px; font-size: 0.88rem; }
+  .resultado ul { margin: 6px 0 0; padding-left: 18px; }
+  .resultado .ok { color: var(--exito); }
+  .resultado .dupe { color: var(--aviso); }
+  .resultado .bad { color: var(--error); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    background: var(--panel2); border: 1px solid var(--borde);
+    border-radius: 10px; padding: 10px 12px; text-align: center;
+  }
+  .stat .n { font-size: 1.35rem; font-weight: 700; color: var(--acento); }
+  .stat .t { font-size: 0.75rem; color: var(--dowell); }
+
+  .busqueda { display: flex; flex-wrap: wrap; gap: 8px; }
+  .busqueda input { flex: 1 1 200px; }
+
+  .tabla-cont { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
+  th {
+    background: var(--panel2); color: var(--dowell);
+    font-weight: 600; white-space: nowrap; font-size: 0.78rem;
+  }
+  td { vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.titulo { color: var(--texto); font-weight: 600; }
+  td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--acento); }
+  td .dom { color: var(--dowell); font-size: 0.75rem; word-break: break-all; }
+  td a { color: var(--acento); text-decoration: none; word-break: break-all; }
+  td a:hover { text-decoration: underline; }
+  .etq {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3px;
+  }
+  .etq.drama { background: rgba(110, 231, 255, 0.14); color: var(--acento); }
+  .etq.movie { background: rgba(167, 139, 250, 0.16); color: var(--acento2); }
+  .etq.orig { background: rgba(156, 167, 199, 0.15); color: var(--dowell); font-weight: 500; }
+  .btn-borrar {
+    background: transparent; color: var(--error);
+    border: 1px solid transparent; padding: 4px 8px; font-size: 0.8rem;
+  }
+  .btn-borrar:hover { background: rgba(248, 113, 113, 0.12); filter: none; }
+
+  .vacio { color: var(--dowell); text-align: center; padding: 22px 10px; font-size: 0.9rem; }
+  .pie { color: var(--dowell); font-size: 0.78rem; text-align: center; margin-top: 26px; }
+  .pie code { color: var(--acento); }
+
+  @media (max-width: 640px) {
+    .tabla-cont { border-radius: 8px; }
+    th, td { padding: 6px 8px; font-size: 0.8rem; }
+    .campo { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <header>
+    <div class="marca">
+      <h1>ANIMAX · IDs Pliego-8</h1>
+      <span class="v">v2.2.2</span>
+    </div>
+    <p class="desc">
+      Pega aquí las URLs de las fichas de anime de las 8 páginas prioritarias
+      (formato <span style="color:var(--acento)">/es/detail/drama|movie/&#123;id&#125;-&#123;slug&#125;/&#123;episodio&#125;</span>).
+      Cada ID queda guardado en el índice persistente del servidor y sobrevive
+      a los reinicios (SQLite + respaldo JSON). Los animes indexados salen
+      <strong>al frente</strong> de los resultados de búsqueda.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>Añadir URLs</h2>
+    <textarea id="urls" placeholder="https://latino.solo-latino.com/es/detail/drama/MdpUkP2oMneAfFppRBkY4-One-Piece/1&#10;https://flixlat.com/es/detail/movie/…&#10;(una por línea; se ignoran las líneas que no sean fichas válidas)"></textarea>
+    <div class="campo">
+      <label for="titulo">Título (opcional):</label>
+      <input type="text" id="titulo" placeholder="se deduce del slug si lo dejas vacío">
+    </div>
+    <div class="botones">
+      <button id="btn-guardar">Guardar en el índice</button>
+      <button class="sec" id="btn-descubrir">Descubrir con DuckDuckGo</button>
+    </div>
+    <div class="resultado" id="res-alta"></div>
+    <p class="ayuda">
+      El lote acepta hasta 200 URLs. Las que no encajen con el patrón de ficha
+      se rechazan una a una indicando el motivo. Ejemplo verificado:
+      <code>one piece → MdpUkP2oMneAfFppRBkY4 (solo-latino)</code>.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Estado del índice</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" id="st-total">—</div><div class="t">IDs guardados</div></div>
+      <div class="stat"><div class="n" id="st-dominios">—</div><div class="t">dominios con IDs</div></div>
+      <div class="stat"><div class="n" id="st-pc">—</div><div class="t">% pliego-8</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Índice guardado</h2>
+    <div class="busqueda">
+      <input type="text" id="filtro" placeholder="filtrar por título, id, dominio…">
+      <button class="sec" id="btn-recargar">Recargar</button>
+      <button class="sec" id="btn-exportar">Exportar JSON</button>
+    </div>
+    <div class="tabla-cont" style="margin-top:12px">
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th><th>ID</th><th>Dominio</th><th>Tipo</th><th>Ep</th><th>Origen</th><th>Ficha</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="vacio" id="vacio" hidden>No hay IDs guardados todavía — pega URLs arriba y pulsa «Guardar en el índice».</div>
+  </section>
+
+  <p class="pie">
+    ANIMAX RENDER · página <code>/ids</code> · API: <code>/api/v1/ids/listar</code> ·
+    persistencia: <code>datos/pliego8.db</code> + <code>db/pliego8-respaldo.json</code>
+  </p>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DOMINIOS_PLIEGO = [
+  "latino.solo-latino.com", "video.playspelis.com", "flixlat.com",
+  "123flmsfree.com", "peliculaplay.com", "321moviesfree.com",
+  "ver.123pelicula.com", "es.cuevana4br.com",
+];
+
+async function api(ruta, opciones) {
+  const res = await fetch(ruta, opciones);
+  let cuerpo = {};
+  try { cuerpo = await res.json(); } catch { /* sin cuerpo */ }
+  if (!res.ok || cuerpo.ok === false) {
+    throw new Error(cuerpo.error || ("HTTP " + res.status));
+  }
+  return cuerpo.data;
+}
+
+/* ── Altas en lote ─────────────────────────────────────── */
+async function guardar() {
+  const urls = $("urls").value.split(/\s+/).map((s) => s.trim()).filter(Boolean);
+  const titulo = $("titulo").value.trim();
+  if (!urls.length) { pintaRes("res-alta", '<span class="bad">Pega al menos una URL primero.</span>'); return; }
+  $("btn-guardar").disabled = true;
+  try {
+    const data = await api("/api/v1/ids/manual", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls, ...(titulo ? { titulo } : {}) }),
+    });
+    const li = [];
+    if (data.registradas) li.push('<li class="ok">' + data.registradas + ' nuevas guardadas en el índice ✔</li>');
+    if (data.duplicadas) li.push('<li class="dupe">' + data.duplicadas + ' ya estaban (duplicadas, sin cambios)</li>');
+    for (const r of (data.rechazadas || []).slice(0, 8)) {
+      li.push('<li class="bad">rechazada: <span style="word-break:break-all">' + escapeHtml(r.url.slice(0, 90)) + '</span> — ' + escapeHtml(r.motivo) + '</li>');
+    }
+    pintaRes("res-alta", "<ul>" + li.join("") + "</ul>");
+    $("urls").value = "";
+    refrescar();
+  } catch (e) {
+    pintaRes("res-alta", '<span class="bad">Error: ' + escapeHtml(e.message) + "</span>");
+  } finally {
+    $("btn-guardar").disabled = false;
+  }
+}
+
+/* ── Descubrimiento vía DDG ────────────────────────────── */
+async function descubrir() {
+  const q = ($("titulo").value.trim() || $("filtro").value.trim() || "").split(/\s+/)[0] || "";
+  if (!q) { pintaRes("res-alta", '<span class="bad">Escribe un título en «Título (opcional)» o en el filtro para descubrir.</span>'); return; }
+  $("btn-descubrir").disabled = true;
+  pintaRes("res-alta", "Buscando «" + escapeHtml(q) + "» en DuckDuckGo…");
+  try {
+    const data = await api("/api/v1/ids/descubrir?q=" + encodeURIComponent(q));
+    const origen = data.origen === "indice" ? "índice local" : data.origen === "ddg" ? "descubierto vía DuckDuckGo" : "sin resultados";
+    pintaRes("res-alta", '<span class="ok">' + escapeHtml(origen) + "</span> — " + escapeHtml(data.detalle || "") +
+      " · " + (data.ids || []).length + " IDs");
+    refrescar();
+  } catch (e) {
+    pintaRes("res-alta", '<span class="bad">Error: ' + escapeHtml(e.message) + "</span>");
+  } finally {
+    $("btn-descubrir").disabled = false;
+  }
+}
+
+/* ── Listado + estadísticas ────────────────────────────── */
+let filas = [];
+async function refrescar() {
+  try {
+    const [lista, stats] = await Promise.all([
+      api("/api/v1/ids/listar?limite=1000"),
+      api("/api/v1/ids/estadisticas"),
+    ]);
+    filas = lista.ids || [];
+    $("st-total").textContent = stats.total ?? filas.length;
+    const porDominio = stats.porDominio || {};
+    $("st-dominios").textContent = Object.keys(porDominio).length;
+    const enPliego = filas.filter((f) => DOMINIOS_PLIEGO.includes(f.dominio)).length;
+    $("st-pc").textContent = filas.length ? Math.round((enPliego / filas.length) * 100) + "%" : "—";
+    pintaTabla();
+  } catch (e) {
+    pintaRes("res-alta", '<span class="bad">No se pudo cargar el índice: ' + escapeHtml(e.message) + "</span>");
+  }
+}
+
+function pintaTabla() {
+  const q = $("filtro").value.trim().toLowerCase();
+  const visibles = filas.filter((f) => !q ||
+    (f.titulo + " " + f.id + " " + f.dominio + " " + f.slug).toLowerCase().includes(q));
+  const tbody = $("tbody");
+  tbody.innerHTML = "";
+  $("vacio").hidden = visibles.length > 0 || filas.length > 0;
+  if (!filas.length) return;
+  for (const f of visibles) {
+    const tr = document.createElement("tr");
+    const url = "https://" + f.dominio + "/es/detail/" + f.tipo + "/" + f.slug + (f.ep ? "/" + f.ep : "");
+    tr.innerHTML =
+      "<td class='titulo'>" + escapeHtml(f.titulo || f.slug) + "</td>" +
+      "<td class='mono'>" + escapeHtml(f.id) + "</td>" +
+      "<td><span class='dom'>" + escapeHtml(f.dominio) + "</span></td>" +
+      "<td><span class='etq " + f.tipo + "'>" + f.tipo + "</span></td>" +
+      "<td>" + (f.ep != null ? f.ep : "—") + "</td>" +
+      "<td><span class='etq orig'>" + escapeHtml(f.origen) + "</span></td>" +
+      "<td><a href='" + escapeHtml(url) + "' target='_blank' rel='noopener'>abrir</a></td>" +
+      "<td><button class='btn-borrar' data-id='" + escapeHtml(f.id) + "' data-dom='" + escapeHtml(f.dominio) +
+        "' data-tipo='" + escapeHtml(f.tipo) + "'>✕</button></td>";
+    tbody.appendChild(tr);
+  }
+  if (!visibles.length) {
+    tbody.innerHTML = "<tr><td colspan='8' class='vacio'>Nada coincide con el filtro.</td></tr>";
+  }
+}
+
+/* ── Borrado ────────────────────────────────────────────── */
+$("tbody").addEventListener("click", async (ev) => {
+  const btn = ev.target.closest(".btn-borrar");
+  if (!btn) return;
+  const { id, dom, tipo } = btn.dataset;
+  if (!confirm("¿Borrar " + id + " @ " + dom + " del índice?")) return;
+  try {
+    await api("/api/v1/ids/borrar?id=" + encodeURIComponent(id) + "&dominio=" + encodeURIComponent(dom) + "&tipo=" + encodeURIComponent(tipo), { method: "DELETE" });
+    refrescar();
+  } catch (e) {
+    alert("No se pudo borrar: " + e.message);
+  }
+});
+
+/* ── Exportar JSON ─────────────────────────────────────── */
+function exportar() {
+  const blob = new Blob([JSON.stringify({ version: 1, total: filas.length, ids: filas }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "animax-ids-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ── Utilidades ────────────────────────────────────────── */
+function pintaRes(id, html) { $(id).innerHTML = html; }
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"'/]/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "/": "&#47;",
+  })[c]);
+}
+
+/* ── Conexiones ────────────────────────────────────────── */
+$("btn-guardar").addEventListener("click", guardar);
+$("btn-descubrir").addEventListener("click", descubrir);
+$("btn-recargar").addEventListener("click", refrescar);
+$("btn-exportar").addEventListener("click", exportar);
+$("filtro").addEventListener("input", pintaTabla);
+refrescar();
+</script>
+</body>
+</html>

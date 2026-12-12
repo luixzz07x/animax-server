@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANIMAX · Enlaces del Pliego-8</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --panel2: #0e1420;
+    --borde: #232c40; --texto: #e6ebf5; --dowell: #9aa7c7;
+    --acento: #6ee7ff; --acento2: #a78bfa; --exito: #34d399;
+    --aviso: #fbbf24; --error: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; line-height: 1.5;
+  }
+  .contenedor { max-width: 980px; margin: 0 auto; padding: clamp(14px, 3vw, 28px); }
+
+  header { margin-bottom: 18px; }
+  .marca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .marca h1 {
+    margin: 0; letter-spacing: 1px; font-size: clamp(1.4rem, 5vw, 2.1rem);
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .marca .v { color: var(--dowell); font-size: 0.8rem; }
+  .desc { color: var(--dowell); font-size: 0.92rem; max-width: 65ch; }
+  .desc strong { color: var(--texto); }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-radius: 14px; padding: clamp(12px, 2.5vw, 20px); margin-bottom: 16px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--acento); font-weight: 600; }
+
+  textarea {
+    width: 100%; min-height: 120px; resize: vertical;
+    background: var(--panel2); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 10px; padding: 12px;
+    font: 0.9rem/1.45 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  textarea:focus { outline: 2px solid var(--acento); }
+  .campo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .campo label { font-size: 0.85rem; color: var(--dowell); white-space: nowrap; }
+  input[type="text"] {
+    flex: 1; min-width: 0; background: var(--panel2); color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 10px; padding: 9px 12px; font-size: 0.95rem;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--acento2); }
+  .ayuda { color: var(--dowell); font-size: 0.8rem; margin: 10px 0 0; }
+  .ayuda code { color: var(--acento); word-break: break-all; }
+
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  button {
+    cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px;
+    font-size: 0.95rem; font-weight: 600; color: #071018;
+    background: linear-gradient(90deg, var(--acento), var(--acento2));
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+  button:hover { filter: brightness(1.12); }
+  button:active { transform: translateY(1px); }
+  button.sec { background: var(--panel2); color: var(--dowell); border: 1px solid var(--borde); font-weight: 500; }
+  button:disabled { opacity: 0.55; cursor: wait; }
+
+  .resultado { margin-top: 12px; font-size: 0.88rem; }
+  .resultado ul { margin: 6px 0 0; padding-left: 18px; }
+  .resultado .ok { color: var(--exito); }
+  .resultado .dupe { color: var(--aviso); }
+  .resultado .bad { color: var(--error); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .stat { background: var(--panel2); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; text-align: center; }
+  .stat .n { font-size: 1.35rem; font-weight: 700; color: var(--acento); }
+  .stat .t { font-size: 0.75rem; color: var(--dowell); }
+
+  .busqueda { display: flex; flex-wrap: wrap; gap: 8px; }
+  .busqueda input { flex: 1 1 200px; }
+
+  .anime {
+    background: var(--panel2); border: 1px solid var(--borde);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .anime-cab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .anime-cab h3 { margin: 0; font-size: 1rem; color: var(--texto); flex: 1 1 200px; }
+  .anime-cab .dom { color: var(--dowell); font-size: 0.75rem; word-break: break-all; }
+  .etq {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3px;
+  }
+  .etq.temp { background: rgba(110, 231, 255, 0.14); color: var(--acento); }
+  .etq.drama { background: rgba(110, 231, 255, 0.14); color: var(--acento); }
+  .etq.movie { background: rgba(167, 139, 250, 0.16); color: var(--acento2); }
+
+  .tabla-cont { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); }
+  th { background: var(--panel); color: var(--dowell); font-weight: 600; white-space: nowrap; font-size: 0.78rem; }
+  tr:last-child td { border-bottom: 0; }
+  td.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--acento); }
+  td a { color: var(--acento); text-decoration: none; word-break: break-all; }
+  td a:hover { text-decoration: underline; }
+  .patron { color: var(--aviso); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.72rem; word-break: break-all; display: block; margin-top: 4px; }
+  .btn-borrar { background: transparent; color: var(--error); border: 1px solid transparent; padding: 4px 8px; font-size: 0.8rem; }
+  .btn-borrar:hover { background: rgba(248, 113, 113, 0.12); filter: none; }
+
+  .vacio { color: var(--dowell); text-align: center; padding: 22px 10px; font-size: 0.9rem; }
+  .pie { color: var(--dowell); font-size: 0.78rem; text-align: center; margin-top: 26px; }
+  .pie code { color: var(--acento); }
+
+  @media (max-width: 640px) {
+    .tabla-cont { border-radius: 8px; }
+    th, td { padding: 6px 8px; font-size: 0.8rem; }
+    .campo { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <header>
+    <div class="marca">
+      <h1>ANIMAX · Enlaces Pliego-8</h1>
+      <span class="v">v2.2.3</span>
+    </div>
+    <p class="desc">
+      Pega <strong>1 URL por temporada</strong> (no una por capítulo): el servidor
+      guarda el patrón y genera el enlace de <strong>todos</strong> los capítulos
+      cambiando <span style="color:var(--acento)">/1 → /2 → /3…</span>.
+      Las páginas con <strong>temporadas con otro id</strong> se agrupan bajo el
+      mismo anime. <strong>Render no entra a las páginas</strong>: solo guarda y
+      entrega los enlaces; tu app los abre con la <strong>IP del celular</strong>.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>Añadir enlaces (1 URL por temporada)</h2>
+    <textarea id="urls" placeholder="https://latino.solo-latino.com/es/detail/drama/MdpUkP2oMneAfFppRBkY4-One-Piece/1&#10;https://latino.solo-latino.com/es/detail/drama/OTROid-One-Piece-Season-2/1&#10;&#10;temporada 1 y temporada 2 = 2 URLs (ids distintos); el capítulo de la URL es solo la referencia — el patrón cubre /1, /2, /3…"></textarea>
+    <div class="campo">
+      <label for="titulo">Agrupar como anime (opcional):</label>
+      <input type="text" id="titulo" placeholder="ej.: One Piece — pega las 2 URLs de sus temporadas y se agrupan bajo este nombre">
+    </div>
+    <div class="botones">
+      <button id="btn-guardar">Guardar enlaces</button>
+    </div>
+    <div class="resultado" id="res-alta"></div>
+    <p class="ayuda">
+      Se aceptan las 8 páginas del pliego (y su hermano). Las URLs sin protocolo
+      también valen. Si no pones título, se deduce del slug y las temporadas
+      (<code>One Piece</code>, <code>One Piece Season 2</code>) se agrupan solas.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Estado</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" id="st-animes">—</div><div class="t">animes</div></div>
+      <div class="stat"><div class="n" id="st-temp">—</div><div class="t">temporadas guardadas</div></div>
+      <div class="stat"><div class="n" id="st-dom">—</div><div class="t">dominios</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Mis animes</h2>
+    <div class="busqueda">
+      <input type="text" id="filtro" placeholder="filtrar por anime, dominio, id…">
+      <button class="sec" id="btn-recargar">Recargar</button>
+      <button class="sec" id="btn-exportar">Exportar JSON</button>
+    </div>
+    <div id="lista" style="margin-top:14px"></div>
+    <div class="vacio" id="vacio" hidden>No hay enlaces guardados todavía — pega las URLs de las temporadas arriba.</div>
+  </section>
+
+  <p class="pie">
+    ANIMAX RENDER v2.2.3 · página <code>/enlaces</code> · API para la app:
+    <code>GET /api/v1/enlaces</code> · persistencia: <code>datos/enlaces.db</code> +
+    <code>db/enlaces-respaldo.json</code>
+  </p>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+
+async function api(ruta, opciones) {
+  const res = await fetch(ruta, opciones);
+  let cuerpo = {};
+  try { cuerpo = await res.json(); } catch { /* sin cuerpo */ }
+  if (!res.ok || cuerpo.ok === false) throw new Error(cuerpo.error || ("HTTP " + res.status));
+  return cuerpo.data;
+}
+
+/* ── Altas en lote (1 URL por temporada) ─────────────── */
+async function guardar() {
+  const urls = $("urls").value.split(/\s+/).map((s) => s.trim()).filter(Boolean);
+  const titulo = $("titulo").value.trim();
+  if (!urls.length) { pintaRes('<span class="bad">Pega al menos una URL (la de una temporada) primero.</span>'); return; }
+  $("btn-guardar").disabled = true;
+  try {
+    const data = await api("/api/v1/enlaces", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls, ...(titulo ? { titulo } : {}) }),
+    });
+    const li = [];
+    if (data.registradas) li.push('<li class="ok">' + data.registradas + ' temporada(s) guardadas ✔</li>');
+    if (data.duplicadas) li.push('<li class="dupe">' + data.duplicadas + ' ya estaban (duplicadas)</li>');
+    for (const r of (data.rechazadas || []).slice(0, 8)) {
+      li.push('<li class="bad">rechazada: <span style="word-break:break-all">' + escapeHtml(r.url.slice(0, 90)) + '</span> — ' + escapeHtml(r.motivo) + '</li>');
+    }
+    pintaRes("<ul>" + li.join("") + "</ul>");
+    $("urls").value = "";
+    refrescar();
+  } catch (e) {
+    pintaRes('<span class="bad">Error: ' + escapeHtml(e.message) + "</span>");
+  } finally {
+    $("btn-guardar").disabled = false;
+  }
+}
+
+/* ── Listado agrupado por anime ───────────────────────── */
+let animes = [];
+async function refrescar() {
+  try {
+    const [datos, stats] = await Promise.all([
+      api("/api/v1/enlaces"),
+      api("/api/v1/enlaces/estadisticas"),
+    ]);
+    animes = datos.animes || [];
+    $("st-animes").textContent = stats.animes ?? animes.length;
+    $("st-temp").textContent = stats.total ?? 0;
+    $("st-dom").textContent = Object.keys(stats.porDominio || {}).length;
+    pintaLista();
+  } catch (e) {
+    pintaRes('<span class="bad">No se pudo cargar el índice: ' + escapeHtml(e.message) + "</span>");
+  }
+}
+
+function pintaLista() {
+  const q = $("filtro").value.trim().toLowerCase();
+  const visibles = animes.filter((a) => !q || (a.anime + " " + a.dominios.join(" ")).toLowerCase().includes(q));
+  const cont = $("lista");
+  cont.innerHTML = "";
+  $("vacio").hidden = animes.length > 0;
+  for (const a of visibles) {
+    const div = document.createElement("div");
+    div.className = "anime";
+    const filas = a.temporadas.map((t) =>
+      "<tr>" +
+      '<td><span class="etq temp">T' + t.temporada + "</span> " + (t.titulo !== a.anime ? escapeHtml(t.titulo) : "") + "</td>" +
+      '<td><span class="etq ' + t.tipo + '">' + t.tipo + "</span></td>" +
+      '<td class="mono">' + escapeHtml(t.id) + "</td>" +
+      '<td><a href="' + escapeHtml(t.enlace) + '" target="_blank" rel="noopener">cap. ' + (t.epReferencia ?? "—") + "</a>" +
+      (t.patronEpisodio ? '<span class="patron">patrón: ' + escapeHtml(t.patronEpisodio) + "</span>" : "") + "</td>" +
+      '<td><button class="btn-borrar" data-id="' + escapeHtml(t.id) + '" data-dom="' + escapeHtml(t.dominio) + '" data-tipo="' + escapeHtml(t.tipo) + '">✕</button></td>' +
+      "</tr>").join("");
+    div.innerHTML =
+      '<div class="anime-cab"><h3>' + escapeHtml(a.anime) + '</h3><span class="dom">' + escapeHtml(a.dominios.join(" · ")) + "</span></div>" +
+      '<div class="tabla-cont"><table><thead><tr><th>Temporada</th><th>Tipo</th><th>ID</th><th>Enlace (IP del celular)</th><th></th></tr></thead><tbody>' + filas + "</tbody></table></div>";
+    cont.appendChild(div);
+  }
+  if (!visibles.length && animes.length) {
+    cont.innerHTML = '<div class="vacio">Nada coincide con el filtro.</div>';
+  }
+}
+
+/* ── Borrado de una temporada ─────────────────────────── */
+$("lista").addEventListener("click", async (ev) => {
+  const btn = ev.target.closest(".btn-borrar");
+  if (!btn) return;
+  const { id, dom, tipo } = btn.dataset;
+  if (!confirm("¿Borrar la temporada " + id + " @ " + dom + "?")) return;
+  try {
+    await api("/api/v1/enlaces/borrar?id=" + encodeURIComponent(id) + "&dominio=" + encodeURIComponent(dom) + "&tipo=" + encodeURIComponent(tipo), { method: "DELETE" });
+    refrescar();
+  } catch (e) { alert("No se pudo borrar: " + e.message); }
+});
+
+/* ── Exportar JSON ────────────────────────────────────── */
+function exportar() {
+  const blob = new Blob([JSON.stringify({ version: 1, animes }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "animax-enlaces-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ── Utilidades ───────────────────────────────────────── */
+function pintaRes(html) { $("res-alta").innerHTML = html; }
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"'/]/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "/": "&#47;",
+  })[c]);
+}
+
+$("btn-guardar").addEventListener("click", guardar);
+$("btn-recargar").addEventListener("click", refrescar);
+$("btn-exportar").addEventListener("click", exportar);
+$("filtro").addEventListener("input", pintaLista);
+refrescar();
+</script>
+</body>
+</html>
